@@ -1,0 +1,134 @@
+[
+  {
+    "name": "hero-phone",
+    "width": 916,
+    "height": 1717,
+    "widths": [
+      900,
+      916
+    ],
+    "alpha": false
+  },
+  {
+    "name": "hero",
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      900,
+      1600,
+      1672
+    ],
+    "alpha": false
+  },
+  {
+    "name": "office",
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      900,
+      1600,
+      1672
+    ],
+    "alpha": false
+  },
+  {
+    "name": "receiver",
+    "width": 1084,
+    "height": 1451,
+    "widths": [
+      900,
+      1084
+    ],
+    "alpha": true
+  },
+  {
+    "name": "spine-agents",
+    "width": 1586,
+    "height": 992,
+    "widths": [
+      900,
+      1586
+    ],
+    "alpha": false
+  },
+  {
+    "name": "spine-automation",
+    "width": 1586,
+    "height": 992,
+    "widths": [
+      900,
+      1586
+    ],
+    "alpha": false
+  },
+  {
+    "name": "spine-ml",
+    "width": 1586,
+    "height": 992,
+    "widths": [
+      900,
+      1586
+    ],
+    "alpha": false
+  },
+  {
+    "name": "spine-video",
+    "width": 1586,
+    "height": 992,
+    "widths": [
+      900,
+      1586
+    ],
+    "alpha": false
+  },
+  {
+    "name": "spine-voice",
+    "width": 1586,
+    "height": 992,
+    "widths": [
+      900,
+      1586
+    ],
+    "alpha": false
+  },
+  {
+    "name": "spine-websites",
+    "width": 1586,
+    "height": 992,
+    "widths": [
+      900,
+      1586
+    ],
+    "alpha": false
+  },
+  {
+    "name": "street",
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      900,
+      1600,
+      1672
+    ],
+    "alpha": false
+  },
+  {
+    "name": "tv",
+    "width": 1337,
+    "height": 1176,
+    "widths": [
+      900,
+      1337
+    ],
+    "alpha": true
+  },
+  {
+    "name": "remote",
+    "width": 926,
+    "height": 1698,
+    "widths": [
+      926
+    ],
+    "alpha": true
+  }
+]
