@@ -1,0 +1,94 @@
+export type Case = {
+  id: string; title: string; trouble: string; did: string; tools: string[];
+  ongoing?: boolean; pictures?: string[]; caption?: string; video?: string;
+  poster?: string; sound?: boolean; note?: string; linkNote?: string;
+  links?: {label:string; href:string}[]; diagram?: {label:string; mine?:boolean}[];
+};
+export type Service = {id:string; name:string; trouble:string; fix:string; art:string; cases:Case[]};
+export type Channel = {number:number;title:string;shortName:string;text:string;detail?:string;note?:string;image?:string;video?:string;poster?:string;sound?:boolean;lines?:string[];links?:{label:string;href:string}[]};
+export const content = {
+  showReviews: true,
+  showOriginalVideos: true,
+  siteUrl: 'https://vishakhadev-uxaiml.github.io/better-call-vishakha',
+  name: 'Vishakha Sehgal',
+  title: 'Better Call Vishakha | AI and automation engineer',
+  description: 'I build AI agents, automations, voice assistants, websites and AI videos. Tell V what is broken. See the work, read the cases and get in touch.',
+  sectionLabels: {hero:'AI & AUTOMATION',services:'AI / VOICE / WEB / FILM',directory:'THE GOOD CONTACTS',reviews:'WORDS FROM THE OTHER END',extras:'STAY TUNED',call:'THE LINE IS OPEN'},
+  artAlt: {hero:'V in a black coat and yellow tie, holding a red receiver toward you in a desert office.',phone:'V offers a red telephone receiver, with dusk sky above her.',review:'Original review message, with identifying details covered.'},
+  contact: {
+    email: 'vishakhasehgal2211@gmail.com', phone: '+919826700902', phoneDisplay: '+91 9826700902',
+    whatsapp: 'https://wa.me/919826700902',
+    linkedin: 'https://www.linkedin.com/in/vishakha-sehgal-0812ab234',
+    github: 'https://github.com/Vishakha-Sehgal-2125', resume: '/resume.pdf',
+  },
+  nav: [{id:'who',label:'Who'},{id:'why',label:'Why'},{id:'tools',label:'Tools'},{id:'reviews',label:'Reviews'},{id:'extras',label:'Extras'}],
+  hero: {
+    headline: "Own a business? I'm the only woman you need.",
+    text: 'I build AI agents, automations, voice assistants, websites and AI videos.',
+    call: 'Call V', see: 'See what I fix', tag: 'Go on. Take it.', greeting: 'V here. What broke?',
+    fine: 'Side effects may include free evenings.',
+    answers: [{label:'I miss calls',service:'voice'},{label:'Too much boring work',service:'agents'},{label:'I lose leads',service:'automation'},{label:'My website is sad',service:'websites'},{label:"I'm hiring",target:'resume'}],
+  },
+  about: {
+    headline: "Hi. I'm V. I fix things.", role:'AI and automation engineer',
+    text: 'I find the boring work in your business and build something that does it for you. I write the code, plan the calls, build the website and make the video. One person. No running around.',
+    stamps:['15+ clients','8+ countries','1.5+ years'], resume:"Hiring for your team? Here's my resume.",
+  },
+  servicesHeadline: "What's the trouble?",
+  services: [
+    {id:'agents',name:'AI agents',trouble:'Same job every day?',fix:'I build an AI helper that does it while you sleep.',art:'spine-agents',cases:[
+      {id:'D1',title:'The website that talks back',trouble:'Visitors ask your website a question and nobody answers.',did:"I built a helper that reads a business's own pages and answers from them, with links to the page. Not sure? It passes the visitor to a person.",tools:['Python','FastAPI','PostgreSQL','Supabase','Gemini'],video:'front-desk.mp4',poster:'front-desk.png',caption:'A made-up cafe. The answers are real.',note:"The first answer can take a minute or two. It's waking up.",links:[{label:'Try it on a cafe',href:'https://vishakhadev-uxaiml.github.io/deskmate-demo-sites/cafe/'},{label:'Try it on a dentist',href:'https://vishakhadev-uxaiml.github.io/deskmate-demo-sites/clinic/'}]},
+      {id:'A1',title:'The news desk',trouble:'A sports news site needed fresh, checked stories every day.',did:'The client had AI to find and write stories. I built the steps in between. They check facts, stop repeats and review each draft before a person sees it.',tools:['Claude Projects','WordPress'],diagram:[{label:'Find'},{label:'Hand over',mine:true},{label:'Check facts',mine:true},{label:'Write'},{label:'Review',mine:true},{label:'Person says yes'}]},
+      {id:'A2',title:'My AI toolbox',trouble:'Good instructions get lost in old chats.',did:'I turned my best ways of working into skills that AI can use again and again: proposals, client replies, clean documents, short cartoons.',tools:['Claude skills'],pictures:['ai-skills.png']},
+      {id:'A3',title:'The plan you can click',trouble:'Long plans sit in a PDF and nobody reads them.',did:'I use Claude to turn a marketing plan into a simple web page you can click through. Choose a growth channel and open the steps for an online store.',tools:['Claude','HTML','CSS','JavaScript'],pictures:['clickable-plan.png']},
+    ]},
+    {id:'voice',name:'Voice assistants',trouble:'Nobody picks up after six?',fix:'My assistant does. It talks, books and writes it down.',art:'spine-voice',cases:[
+      {id:'V1',title:'The clinic that never sleeps',ongoing:true,trouble:'Patients call when the front desk is busy or closed.',did:'I planned the calls and chose the tools for an assistant that speaks Spanish and Basque. It is made to book the visit and send a WhatsApp message after the call.',tools:['Vapi','Deepgram','Azure voices','ElevenLabs','n8n'],pictures:['voice-call.png','voice-activity.png'],caption:'Demo in Spanish. All patients are made up.'},
+    ]},
+    {id:'automation',name:'Automation',trouble:'Leads and papers all over the place?',fix:'I put them in one spot and make the next step happen by itself.',art:'spine-automation',cases:[
+      {id:'C1',title:'New staff, no paper chase',ongoing:true,trouble:'New people bring many papers, and somebody has to chase them.',did:'Each person gets a private link, fills in one form and uploads the papers. The boss sees green for done and red for missing.',tools:['JavaScript','Netlify','Google Apps Script'],pictures:['onboarding-dashboard.png','onboarding-form.png','onboarding-documents.png'],caption:'Test people, not real ones.'},
+      {id:'C2',title:'The WhatsApp sorter',ongoing:true,trouble:'An online academy wanted to know which messages to call back first.',did:'I built a flow that asks a few questions, sorts the person and tells the team who to call.',tools:['GoHighLevel','WhatsApp'],pictures:['whatsapp-flow.png']},
+      {id:'C3',title:'Who did what this week?',trouble:'A busy office needed to see who does what.',did:'I built one app to clock in, plan the week, log hours and see reports.',tools:['Google Apps Script','JavaScript','Supabase'],pictures:['trackly-week.png','trackly-report.png','trackly-team.png'],caption:'Real weeks. Names are covered.',links:[{label:'Open the app',href:'https://script.google.com/macros/s/AKfycbxEtYrfrYLz0fQHqU1f220Yg4w_2Q0fO6irVsoont0D2CT3_S4TxZCcGvzwubGgvSrF/exec'}],linkNote:'The team signs in with a PIN, so you will see the front door.'},
+    ]},
+    {id:'websites',name:'Websites',trouble:'Your website just sits there?',fix:'I build one that people remember and use.',art:'spine-websites',cases:[
+      {id:'W1',title:'Gold, from river to ring',trouble:'I wanted a shop page that feels like a film.',did:'You scroll down through a river, a waterfall, a mine and a fire until you reach the gold. The brand is made up. The code is real.',tools:['React','Three.js','GSAP'],pictures:['gold-river.webp','gold-waterfall.webp','gold-mine.webp','gold-fire.webp'],caption:'Scene pictures from a concept shop. Nothing is for sale.'},
+      {id:'W2',title:'A home for a marketing agency',trouble:'Many services, one website.',did:'I built and redesigned it: the look, the sections, the movement and new pages.',tools:['Next.js','React','GSAP'],pictures:['agency-website.png'],links:[{label:'See it live',href:'https://ashwaryainfotech.com/'}]},
+      {id:'W3',title:'Clear pages for a tech firm',trouble:'A lot of hard topics to explain.',did:'I built the site so each topic has its own clear page.',tools:['WordPress'],pictures:['site-map.png'],links:[{label:'See it live',href:'https://daveronnetworking.com/'}]},
+      {id:'W4',title:'One page, one job',trouble:'An AI company for trades like plumbing and roofing needed people to book a free call.',did:'I designed and built one page. It shows eight services in plain words and leads to one button: book the call.',tools:['GoHighLevel','HTML','CSS','JavaScript'],pictures:['landing-page.png'],links:[{label:'See it live',href:'https://elijahai.co/'}]},
+    ]},
+    {id:'video',name:'AI video',trouble:'Need an ad but no camera crew?',fix:'Tell me the story. I make the video with AI.',art:'spine-video',cases:[
+      {id:'F1',title:'One woman, five places',trouble:'A new video normally means a new shoot.',did:'One AI presenter, five places, no camera.',tools:['Google Flow','CapCut'],video:'five-places.mp4',poster:'five-places.webp',sound:true,caption:'Every person here is made with AI.'},
+      {id:'F2',title:'The small shop',trouble:'Small shops have big stories and no film crew.',did:'A short film about a shopkeeper, made with AI.',tools:['Google Flow','CapCut'],video:'small-shop.mp4',poster:'small-shop.webp',sound:true,caption:'Every person here is made with AI.'},
+      {id:'F3',title:'Sweet talk',trouble:'A talking video needs actors, a shop and a day of filming.',did:'Two shopkeepers, one sweet shop, no filming at all.',tools:['Google Flow','CapCut'],video:'sweet-talk.mp4',poster:'sweet-talk.webp',sound:true,caption:'Every person here is made with AI.'},
+    ]},
+    {id:'ml',name:'Machine learning',trouble:'Too much to read or check?',fix:'I train a computer to sort it for you.',art:'spine-ml',cases:[
+      {id:'M1',title:'Your face is your key card',ongoing:true,trouble:'People sign in for friends who are still in bed.',did:'The camera checks that the face is real and live, then matches it to the right person.',tools:['Python','FastAPI','DeepFace','PostgreSQL','Next.js'],diagram:[{label:'Face'},{label:'Is it live?'},{label:'Is it you?'},{label:'Checked in'}]},
+      {id:'D2',title:'Real news or fake?',trouble:'Fake stories look just like real ones.',did:'I trained a tool that reads a text, a link or a screenshot. It says if the writing looks misleading and shows which words gave it away.',tools:['Python','PyTorch','BERT','scikit-learn','Tesseract','Flask'],pictures:['story-checker.png'],note:"It judges the writing. It can't prove a story true or false."},
+      {id:'D3',title:"It listens so you don't have to",trouble:'Long meeting, two languages, nobody took notes.',did:'I built live captions for meetings. It translates, writes the summary and keeps it all easy to search, on your own computer.',tools:['Python','Whisper','Flask','SQLite','Chrome extension'],video:'captions.mp4',poster:'captions.png',caption:'Test meetings, not real ones.'},
+    ]},
+  ] satisfies Service[],
+  directory: {
+    headline:'Look me up.', skills:['AI agents','Phone and voice','Websites and apps','Video and pictures'],
+    groups:[
+      {name:'AI',entries:[['Claude','thinks and writes'],['Gemini','answers questions'],['LangChain','joins AI steps'],['FAISS','finds the right text'],['PyTorch','trains models'],['Hugging Face','ready-made models'],['Whisper','turns speech into text']]},
+      {name:'Voice',entries:[['Vapi','runs the call'],['Deepgram','listens'],['ElevenLabs','speaks'],['Azure voices','speaks more languages']]},
+      {name:'Automation',entries:[['GoHighLevel','keeps your leads'],['n8n','connects your apps'],['Google Apps Script','makes sheets work'],['Supabase and PostgreSQL','store your data'],['ClickUp','keeps teams on track'],['HubSpot','remembers customers']]},
+      {name:'Build and film',entries:[['Python',''],['JavaScript and TypeScript',''],['SQL',''],['React and Next.js',''],['Three.js',''],['WordPress',''],['FastAPI and Flask',''],['Google Flow',''],['Higgsfield',''],['CapCut','']]},
+    ], star:'V. For everything else.', starHint:'Star this one. Save my number.', starSaved:'Starred. Keep me on speed dial.',
+  },
+  reviewsHeadline:"Don't take my word for it.",
+  reviews:[
+    {image:'review-1.png',quote:'Carousel looks great!',from:'A medical training company',width:212,height:37},
+    {image:'review-2.png',quote:'I like this idea. [Name covered] and I can help you with the answers if you want to come up with scenarios.',from:'A medical training company',width:666,height:38},
+    {image:'review-3.png',quote:"I want you to know that I'm still very interested in the project and I really appreciate all the work you've put into it.",from:'A client of the voice assistant',width:756,height:23},
+  ],
+  extrasHeadline:"But wait, there's more.",
+  channels:[
+    {number:2,title:'The paper',shortName:'The paper',text:'I wrote a research paper on how to trick AI, and how to stop it.',detail:'Navigating The Battleground: An Analysis Of Adversarial Threats And Protections In Deep Neural Networks',note:'IEEE ICTBIG 2024. First author.',links:[{label:'Read it',href:'https://doi.org/10.1109/ictbig64922.2024.10911402'},{label:'See the experiments',href:'https://github.com/Vishakha-Sehgal-2125/Adversarial_Attackks-Defences_in_DNN'}]},
+    {number:3,title:'Yes, I did my homework.',shortName:'Homework',text:'Python, IIT Mumbai. SQL, Oracle Dev Gym. Power BI, Be10x. Modern Frontend, Udemy.'},
+    {number:4,title:'The video wall',shortName:'Video wall',text:'I built a website just to keep my AI videos in order.',image:'video-wall.png',links:[{label:'Watch the videos',href:'https://ashwarya-infotech-video-gallery.tiiny.site/'}]},
+    {number:5,title:'I speak Claude.',shortName:'Claude',text:'I build skills, set up projects and connect Claude to the tools a team already uses. Less typing, better work.',lines:["Skills: my way of working, saved and used again.","Projects: every client's rules in one place.","Connections: files, ads, design and CRM in one chat."],video:'claude-demo.mp4',poster:'claude-demo.webp',sound:true},
+  ] as Channel[],
+  call: {headline:'You know who to call.',text:"Tell me what's broken. I'll tell you how I'd fix it, in plain words.",footer:"That's the ad. Go get some sleep.",form:{name:'Your name',reply:'Email or phone',trouble:"What's the trouble?",button:'Open my mail app',status:'Your mail app should be open. Press send there.'}},
+  ui: {caseOpen:'Open the case',close:'Close case',trouble:'The trouble',did:'What I did',tools:'Tools',proof:'Proof',closed:'CASE CLOSED',ongoing:'STILL ON IT',play:'Play video',playSound:'Play with sound',effects:'Sound effects',mute:'Mute effects',unmute:'Enable effects',previous:'Previous channel',next:'Next channel',skip:'Skip to the work',reviewOpen:'Open full review picture',builtByMe:'built by me',mailSubject:'A little trouble for V'},
+};
