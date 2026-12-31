@@ -1,0 +1,25 @@
+{
+  "name": "better-call-v",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx scripts/render.ts && vite --host 127.0.0.1",
+    "build": "tsx scripts/render.ts && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource/albert-sans": "^6.0.0",
+    "@fontsource/boogaloo": "^6.0.0",
+    "@fontsource/caprasimo": "^6.0.0",
+    "@fontsource/vt323": "^6.0.2"
+  },
+  "description": "Better Call Vishakha, a portfolio made like a late night advert."
+}
