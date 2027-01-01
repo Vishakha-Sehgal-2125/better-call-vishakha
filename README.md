@@ -2,7 +2,7 @@
 
 My portfolio, made like a late night advert. It shows my AI agents, automations, voice assistants, websites and AI videos.
 
-**Live site:** https://vishakhadev-uxaiml.github.io/better-call-vishakha/
+**Live site:** https://vishakha-sehgal-2125.github.io/better-call-vishakha/
 
 ## Built with
 

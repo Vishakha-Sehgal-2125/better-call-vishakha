@@ -5,6 +5,6 @@ export default defineConfig({
   plugins: [{
     name: 'relative-public-links',
     apply: 'build',
-    transformIndexHtml: {order: 'post', handler: html => html.replace(/(="|, )\/(art|proof|fonts|assets|resume\.pdf|v-contact\.vcf|favicon\.svg)/g, '$1./$2')},
+    transformIndexHtml: {order: 'post', handler: html => html.replace(/(="|, )\/(art|proof|reviews|fonts|assets|resume\.pdf|v-contact\.vcf|favicon\.svg)/g, '$1./$2')},
   }],
 });
