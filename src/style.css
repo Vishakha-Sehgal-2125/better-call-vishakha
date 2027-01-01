@@ -65,3 +65,28 @@ html:not(.enhanced) .remote{display:none}html:not(.enhanced) .tv-layout{display:
 @media(min-width:900px){.hero-copy h1{width:100%;max-width:min(385px,26.5vw);margin:0 0 26px}}
 @media(min-width:1500px){.hero-copy h1{max-width:470px;margin:0 0 30px}}
 @media(min-width:900px){#channel-5 .video-proof{max-width:74%;margin-top:4px}}
+
+/* Client messages: two rows moving in opposite directions, and the large view. */
+.reviews{overflow:hidden;padding-bottom:90px}
+.review-rows{display:grid;gap:18px}
+.review-row{overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.review-track{display:flex;width:max-content;animation:review-slide 75s linear infinite}
+.to-right .review-track{animation-direction:reverse}
+.review-set{display:flex;flex:none;gap:18px;padding-right:18px}
+.review-shot{display:block;flex:none;width:230px;padding:0;border-radius:14px;overflow:hidden;background:#1f272a;cursor:pointer;transition:scale .25s}
+.review-shot img{width:100%;height:auto;aspect-ratio:1}
+.review-shot:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media(hover:hover){.review-row:hover .review-track{animation-play-state:paused}.review-shot:hover{scale:1.025}}
+.review-row:focus-within .review-track,.review-rows.is-paused .review-track{animation-play-state:paused}
+@keyframes review-slide{to{transform:translateX(-50%)}}
+#review-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:20px;background:transparent;overflow:hidden;touch-action:pan-y}
+#review-dialog[open]{display:flex;align-items:center;justify-content:center}
+#review-dialog::backdrop{background:#120d0aeb}
+.review-large{width:min(82vw,70dvh,500px);height:auto;aspect-ratio:1;border-radius:16px;user-select:none}
+.review-arrow,.review-close{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--night);z-index:2}
+.review-arrow svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3}
+.review-arrow{top:50%;translate:0 -50%}.review-previous{left:4vw}.review-next{right:4vw}
+.review-close{top:20px;right:4vw;font-size:32px;line-height:1}
+@media(max-width:599px){.review-arrow{top:auto;bottom:9dvh;translate:none}.review-previous{left:calc(50% - 68px)}.review-next{right:calc(50% - 68px)}}
+@media(min-width:900px){.review-shot{width:280px}.review-rows,.review-set{gap:22px}.review-set{padding-right:22px}}
+@media(prefers-reduced-motion:reduce){.review-track{animation:none}.review-row{overflow-x:auto}.review-set[aria-hidden]{display:none}.review-shot{transition:none}}

@@ -9,12 +9,12 @@ export type Channel = {number:number;title:string;shortName:string;text:string;d
 export const content = {
   showReviews: true,
   showOriginalVideos: true,
-  siteUrl: 'https://vishakhadev-uxaiml.github.io/better-call-vishakha',
+  siteUrl: 'https://vishakha-sehgal-2125.github.io/better-call-vishakha',
   name: 'Vishakha Sehgal',
   title: 'Better Call Vishakha | AI and automation engineer',
   description: 'I build AI agents, automations, voice assistants, websites and AI videos. Tell V what is broken. See the work, read the cases and get in touch.',
   sectionLabels: {hero:'AI & AUTOMATION',services:'AI / VOICE / WEB / FILM',directory:'THE GOOD CONTACTS',reviews:'WORDS FROM THE OTHER END',extras:'STAY TUNED',call:'THE LINE IS OPEN'},
-  artAlt: {hero:'V in a black coat and yellow tie, holding a red receiver toward you in a desert office.',phone:'V offers a red telephone receiver, with dusk sky above her.',review:'Original review message, with identifying details covered.'},
+  artAlt: {hero:'V in a black coat and yellow tie, holding a red receiver toward you in a desert office.',phone:'V offers a red telephone receiver, with dusk sky above her.'},
   contact: {
     email: 'vishakhasehgal2211@gmail.com', phone: '+919826700902', phoneDisplay: '+91 9826700902',
     whatsapp: 'https://wa.me/919826700902',
@@ -37,7 +37,7 @@ export const content = {
   servicesHeadline: "What's the trouble?",
   services: [
     {id:'agents',name:'AI agents',trouble:'Same job every day?',fix:'I build an AI helper that does it while you sleep.',art:'spine-agents',cases:[
-      {id:'D1',title:'The website that talks back',trouble:'Visitors ask your website a question and nobody answers.',did:"I built a helper that reads a business's own pages and answers from them, with links to the page. Not sure? It passes the visitor to a person.",tools:['Python','FastAPI','PostgreSQL','Supabase','Gemini'],video:'front-desk.mp4',poster:'front-desk.png',caption:'A made-up cafe. The answers are real.',note:"The first answer can take a minute or two. It's waking up.",links:[{label:'Try it on a cafe',href:'https://vishakhadev-uxaiml.github.io/deskmate-demo-sites/cafe/'},{label:'Try it on a dentist',href:'https://vishakhadev-uxaiml.github.io/deskmate-demo-sites/clinic/'}]},
+      {id:'D1',title:'The website that talks back',trouble:'Visitors ask your website a question and nobody answers.',did:"I built a helper that reads a business's own pages and answers from them, with links to the page. Not sure? It passes the visitor to a person.",tools:['Python','FastAPI','PostgreSQL','Supabase','Gemini'],video:'front-desk.mp4',poster:'front-desk.png',caption:'A made-up cafe. The answers are real.',note:"The first answer can take a minute or two. It's waking up.",links:[{label:'Try it on a cafe',href:'https://vishakha-sehgal-2125.github.io/deskmate-demo-sites/cafe/'},{label:'Try it on a dentist',href:'https://vishakha-sehgal-2125.github.io/deskmate-demo-sites/clinic/'}]},
       {id:'A1',title:'The news desk',trouble:'A sports news site needed fresh, checked stories every day.',did:'The client had AI to find and write stories. I built the steps in between. They check facts, stop repeats and review each draft before a person sees it.',tools:['Claude Projects','WordPress'],diagram:[{label:'Find'},{label:'Hand over',mine:true},{label:'Check facts',mine:true},{label:'Write'},{label:'Review',mine:true},{label:'Person says yes'}]},
       {id:'A2',title:'My AI toolbox',trouble:'Good instructions get lost in old chats.',did:'I turned my best ways of working into skills that AI can use again and again: proposals, client replies, clean documents, short cartoons.',tools:['Claude skills'],pictures:['ai-skills.png']},
       {id:'A3',title:'The plan you can click',trouble:'Long plans sit in a PDF and nobody reads them.',did:'I use Claude to turn a marketing plan into a simple web page you can click through. Choose a growth channel and open the steps for an online store.',tools:['Claude','HTML','CSS','JavaScript'],pictures:['clickable-plan.png']},
@@ -77,10 +77,18 @@ export const content = {
     ], star:'V. For everything else.', starHint:'Star this one. Save my number.', starSaved:'Starred. Keep me on speed dial.',
   },
   reviewsHeadline:"Don't take my word for it.",
+  // Real client messages. Shown as they are, no captions. alt is for screen readers only.
   reviews:[
-    {image:'review-1.png',quote:'Carousel looks great!',from:'A medical training company',width:212,height:37},
-    {image:'review-2.png',quote:'I like this idea. [Name covered] and I can help you with the answers if you want to come up with scenarios.',from:'A medical training company',width:666,height:38},
-    {image:'review-3.png',quote:"I want you to know that I'm still very interested in the project and I really appreciate all the work you've put into it.",from:'A client of the voice assistant',width:756,height:23},
+    {image:'message-01.png',alt:'Client message: no complaints, it looks futuristic, likes the setup and the transitions, suggests adding an FAQ.'},
+    {image:'message-02.png',alt:'Client message: appreciates the work put in, a very complete build, and can see the effort behind it.'},
+    {image:'message-03.png',alt:'Chat about a landing page being half done. The client replies: amazing.'},
+    {image:'message-04.png',alt:'Chat where V asks if the client likes it, and the client says it really fits.'},
+    {image:'message-05.png',alt:'Client message: thank you so much for this relationship and the complete trust.'},
+    {image:'message-06.png',alt:"Client message: you've put a lot of work into this, I appreciate your effort, get some rest."},
+    {image:'message-07.png',alt:'Client message: praises the quality of work in machine learning, automation and web development. Highly recommended.'},
+    {image:'message-08.png',alt:'Two client messages: it turned out even better than expected, and impressed with your knowledge of automation.'},
+    {image:'message-09.png',alt:'Client message: impressed by how you simplify complex requirements. Excellent work and great professionalism.'},
+    {image:'message-10.png',alt:'Client message: working with you was an amazing experience, the website is fantastic, looking forward to working again.'},
   ],
   extrasHeadline:"But wait, there's more.",
   channels:[
@@ -90,5 +98,5 @@ export const content = {
     {number:5,title:'I speak Claude.',shortName:'Claude',text:'I build skills, set up projects and connect Claude to the tools a team already uses. Less typing, better work.',lines:["Skills: my way of working, saved and used again.","Projects: every client's rules in one place.","Connections: files, ads, design and CRM in one chat."],video:'claude-demo.mp4',poster:'claude-demo.webp',sound:true},
   ] as Channel[],
   call: {headline:'You know who to call.',text:"Tell me what's broken. I'll tell you how I'd fix it, in plain words.",footer:"That's the ad. Go get some sleep.",form:{name:'Your name',reply:'Email or phone',trouble:"What's the trouble?",button:'Open my mail app',status:'Your mail app should be open. Press send there.'}},
-  ui: {caseOpen:'Open the case',close:'Close case',trouble:'The trouble',did:'What I did',tools:'Tools',proof:'Proof',closed:'CASE CLOSED',ongoing:'STILL ON IT',play:'Play video',playSound:'Play with sound',effects:'Sound effects',mute:'Mute effects',unmute:'Enable effects',previous:'Previous channel',next:'Next channel',skip:'Skip to the work',reviewOpen:'Open full review picture',builtByMe:'built by me',mailSubject:'A little trouble for V'},
+  ui: {caseOpen:'Open the case',close:'Close case',trouble:'The trouble',did:'What I did',tools:'Tools',proof:'Proof',closed:'CASE CLOSED',ongoing:'STILL ON IT',play:'Play video',playSound:'Play with sound',effects:'Sound effects',mute:'Mute effects',unmute:'Enable effects',previous:'Previous channel',next:'Next channel',skip:'Skip to the work',reviewOpen:'Open message',reviewClose:'Close message',reviewPrevious:'Previous message',reviewNext:'Next message',builtByMe:'built by me',mailSubject:'A little trouble for V'},
 };

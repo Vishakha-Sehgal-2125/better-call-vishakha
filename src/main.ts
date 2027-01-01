@@ -218,6 +218,26 @@ function tick(now:number){
 function wake(){if(!frame&&!document.hidden&&onScreen.size)frame=requestAnimationFrame(tick);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;pauseAll();}else wake();});
 reduced.addEventListener('change',()=>{if(reduced.matches){phone.style.transform='none';tag.style.transform='none';papers.forEach(p=>p.style.transform='none');headlights.style.opacity='0';introCanvas.style.opacity='0';tvCanvas.style.opacity='0';}wake();});
+// Client messages: two moving rows, and a large view with arrows.
+const reviewDialog=document.querySelector<HTMLDialogElement>('#review-dialog');
+if(reviewDialog){
+  const large=$<HTMLImageElement>('.review-large',reviewDialog),shots=all<HTMLButtonElement>('.review-shot'),rows=$('.review-rows');
+  let current=0,opener:HTMLElement|null=null,startX=0;
+  const showReview=(i:number)=>{
+    current=(i+c.reviews.length)%c.reviews.length;
+    const source=shots.find(s=>Number(s.dataset.review)===current)!.querySelector('img')!;
+    large.src=source.src;large.alt=c.reviews[current].alt;
+  };
+  shots.forEach(s=>s.addEventListener('click',()=>{opener=s;showReview(Number(s.dataset.review));rows.classList.add('is-paused');reviewDialog.showModal();}));
+  $('.review-previous',reviewDialog).addEventListener('click',()=>showReview(current-1));
+  $('.review-next',reviewDialog).addEventListener('click',()=>showReview(current+1));
+  $('.review-close',reviewDialog).addEventListener('click',()=>reviewDialog.close());
+  reviewDialog.addEventListener('click',event=>{if(event.target===reviewDialog)reviewDialog.close();});
+  reviewDialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();showReview(current-1);}if(event.key==='ArrowRight'){event.preventDefault();showReview(current+1);}});
+  reviewDialog.addEventListener('pointerdown',event=>{startX=event.clientX;});
+  reviewDialog.addEventListener('pointerup',event=>{const moved=event.clientX-startX;if(event.pointerType!=='mouse'&&Math.abs(moved)>45)showReview(current+(moved<0?1:-1));});
+  reviewDialog.addEventListener('close',()=>{rows.classList.remove('is-paused');opener?.focus({preventScroll:true});});
+}
 const sectionObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){all<HTMLAnchorElement>('.side-rail a').forEach(a=>{if(a.hash===`#${entry.target.id}`)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});}},{rootMargin:'-20% 0px -50% 0px'});
 all('main>section').forEach(s=>sectionObserver.observe(s));
 $('#year').textContent=String(new Date().getFullYear());
