@@ -114,5 +114,9 @@ html:not(.enhanced) .remote{display:none}html:not(.enhanced) .tv-layout{display:
 .footer-copy{position:absolute;top:5%;left:6%;right:6%}.footer-copy h2{font-size:17vw;line-height:.94;letter-spacing:-.04em;color:var(--paper)}.footer-copy h2 span{display:block}
 .footer-call{font-size:17px;margin-top:18px;min-height:44px;padding:10px 20px}
 .footer-copyright{position:absolute;left:6%;bottom:84px;font-size:18px;max-width:85%;line-height:1.2}
+.case-value{grid-column:1/-1;border-top:1px solid var(--oxblood);padding-top:18px;margin-top:10px}.case-value h5{margin-top:0}.case-value p{max-width:65ch;font-size:20px;line-height:1.45}
 @media(min-width:900px){.painted-footer{height:85svh;min-height:600px;aspect-ratio:auto;padding-bottom:0;box-sizing:border-box}.footer-art{inset:0}.footer-art img{object-position:right center}.footer-copy{top:15%;left:5.2%;right:auto;width:44%}.footer-copy h2{font-size:8.4vw;line-height:.98}.footer-call{margin-top:28px}.footer-copyright{left:5.2%;bottom:25px}}
 @media(min-width:900px) and (max-width:1199px){.painted-footer{height:auto;min-height:0;aspect-ratio:2/1}.footer-copy{top:12%}.footer-copy h2{font-size:7.7vw}}
+.contact-heading-part{display:inline-block;width:max-content;max-width:100%;white-space:nowrap}
+@media(min-width:900px) and (max-width:1199px){.hero-description{max-width:27ch}}
+@media(max-width:599px){.hero-actions{top:calc(100vw*1.874 + 115px)}.hero-stage{padding-bottom:225px}.hero-stage:after{height:225px}.contact-heading-part{display:block}.contact .hanging-phone{top:0;right:-6px;width:76px;height:130px}.contact .long-cord{height:32px}.contact .receiver-link{height:105px;margin-top:-10px}}
