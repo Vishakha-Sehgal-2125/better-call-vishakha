@@ -115,11 +115,16 @@ all<HTMLAnchorElement>('#problem-card a').forEach(link=>link.addEventListener('c
   closeProblem();if(link.dataset.service){openService(c.services.findIndex(s=>s.id===link.dataset.service));setTimeout(()=>spineButtons[activeService].focus({preventScroll:true}),reduced.matches?0:650)}else if(c.contact.resume){setTimeout(()=>$('#resume').focus({preventScroll:true}),100);}
 }));
 const star=$<HTMLAnchorElement>('.star-contact'),starHint=$('.star-hint');
-if(storage.get('v-starred')==='yes')star.classList.add('is-starred');
-star.addEventListener('click',event=>{
-  star.classList.add('is-starred');storage.set('v-starred','yes');starHint.textContent=c.directory.starSaved;
-  if(!c.contact.phone&&!c.contact.email)event.preventDefault();
-});
+const touchContact=matchMedia('(hover: none) and (pointer: coarse)');
+function syncStar(){
+  const calls=touchContact.matches;
+  star.href=calls?`tel:${c.contact.phone}`:c.contact.whatsapp;
+  starHint.textContent=calls?c.directory.starHint:c.directory.starDesktopHint;
+  star.setAttribute('aria-label',`${c.directory.star} ${calls?c.directory.starCallLabel:c.directory.starDesktopLabel}`);
+  if(calls){star.removeAttribute('target');star.removeAttribute('rel');}
+  else{star.target='_blank';star.rel='noopener noreferrer';}
+}
+syncStar();touchContact.addEventListener('change',syncStar);
 const form=$<HTMLFormElement>('#contact-form');
 form?.addEventListener('submit',event=>{
   event.preventDefault();const data=new FormData(form);
@@ -177,7 +182,7 @@ receiver.addEventListener('click',()=>{receiverKick=performance.now();wake()});
 const blink=$('.blink'),headlights=$('.headlight-flash'),papers=all<HTMLElement>('.falling-papers i');
 const introCanvas=$<HTMLCanvasElement>('.intro-static'),tvCanvas=$<HTMLCanvasElement>('.tv-static');
 let firstVisit=storage.get('v-visited')!=='yes';storage.set('v-visited','yes');
-const start=performance.now();let nextBlink=start+4500,blinkUntil=0,lastTime=0,lastClock=-1,frame=0;
+const start=performance.now();let nextBlink=start+4500,blinkUntil=0,lastTime=0,frame=0;
 function noise(canvas:HTMLCanvasElement){
   if(canvas.width!==100){canvas.width=100;canvas.height=60;}
   const ctx=canvas.getContext('2d');if(!ctx)return;
@@ -190,8 +195,6 @@ function tick(now:number){
   if(document.hidden||!onScreen.size)return;
   const motion=!reduced.matches;
   if(onScreen.has(hero)){
-    const seconds=Math.floor(Date.now()/1000);
-    if(lastClock!==seconds){lastClock=seconds;const date=new Date();$('#visitor-time').textContent=date.toLocaleTimeString([], {hour12:false});}
     if(motion){
       if(now>=nextBlink){blinkUntil=now+140;nextBlink=now+4000+Math.random()*3000;}
       blink.style.opacity=now<blinkUntil?'1':'0';
@@ -226,7 +229,9 @@ if(reviewDialog){
   const showReview=(i:number)=>{
     current=(i+c.reviews.length)%c.reviews.length;
     const source=shots.find(s=>Number(s.dataset.review)===current)!.querySelector('img')!;
-    large.src=source.src;large.alt=c.reviews[current].alt;
+    const review=c.reviews[current];
+    large.src=source.src;large.alt=review.alt;large.width=review.width;large.height=review.height;
+    large.style.setProperty('--real-width',`${review.width}px`);
   };
   shots.forEach(s=>s.addEventListener('click',()=>{opener=s;showReview(Number(s.dataset.review));rows.classList.add('is-paused');reviewDialog.showModal();}));
   $('.review-previous',reviewDialog).addEventListener('click',()=>showReview(current-1));
