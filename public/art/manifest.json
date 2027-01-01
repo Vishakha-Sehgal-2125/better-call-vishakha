@@ -151,5 +151,26 @@
       1774
     ],
     "alpha": false
+  },
+  {
+    "name": "footer-phone-v4",
+    "width": 1060,
+    "height": 1484,
+    "widths": [
+      900,
+      1060
+    ],
+    "alpha": true
+  },
+  {
+    "name": "footer-v4",
+    "width": 1774,
+    "height": 887,
+    "widths": [
+      900,
+      1600,
+      1774
+    ],
+    "alpha": true
   }
 ]
